@@ -121,7 +121,7 @@ void VoiceTask(void *pvParameters)
     raw_cmd[5] = 50;
     raw_cmd[6] = 0;
     sum = 0;
-    for (i = 0; i < 7; i++) sum += raw_cmd[i];
+    for (i = 1; i < 7; i++) sum += raw_cmd[i]; /* 校验和: cmd[1..6] (不含 node_id) */
     raw_cmd[7] = sum;
 
     /* 单帧数据: data[0]=命令码, data[1..7]=其余, 不足补 0 */

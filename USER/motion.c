@@ -130,15 +130,17 @@ void hard_home(uint8_t joint_id)
 
     /* J6 无限位开关, 直接复位位置即可 */
     if (joint_id == 6) {
-        Emm42_ResetPos(joint_id);
-        current_angles[joint_id - 1] = 0.0f;
+        if (Emm42_ResetPos(joint_id) == 0) {
+            current_angles[joint_id - 1] = 0.0f;
+        }
         return;
     }
 
     /* 1. 如果已经在限位位置, 直接清零并返回 */
     if (Limit_IsTriggered(joint_id)) {
-        Emm42_ResetPos(joint_id);
-        current_angles[joint_id - 1] = 0.0f;
+        if (Emm42_ResetPos(joint_id) == 0) {
+            current_angles[joint_id - 1] = 0.0f;
+        }
         return;
     }
 
@@ -179,8 +181,9 @@ void hard_home(uint8_t joint_id)
     vTaskDelay(pdMS_TO_TICKS(HOME_STOP_DELAY_MS));
 
     if (triggered) {
-        Emm42_ResetPos(joint_id);
-        current_angles[joint_id - 1] = 0.0f;
+        if (Emm42_ResetPos(joint_id) == 0) {
+            current_angles[joint_id - 1] = 0.0f;
+        }
     } else {
         /* 回零超时 → 标记位置未知, 拒绝后续运动 */
         current_angles[joint_id - 1] = -1.0f;
