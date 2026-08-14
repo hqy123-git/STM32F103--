@@ -1,0 +1,39 @@
+# ===== Keil uVision =====
+OBJ/
+Listings/
+DebugConfig/
+*.uvguix.*
+*.uvoptx
+*JLinkLog*
+*JLinkSettings*
+*.build_log.htm
+*.dep
+*.lnp
+*.sct
+*.Bak
+*.scvd
+
+# ===== 编译产物 =====
+*.o
+*.d
+*.crf
+*.elf
+*.axf
+*.hex
+*.bin
+*.map
+*.lst
+*.htm
+*.iex
+
+# ===== 编辑器 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== 操作系统 =====
+Thumbs.db
+Desktop.ini
+.DS_Store
